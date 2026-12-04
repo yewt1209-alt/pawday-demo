@@ -129,7 +129,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #007aff66;
+  outline: 1.5px solid var(--secondary);
   outline-offset: 2px;
 }
 a {
@@ -730,16 +730,18 @@ h3 {
 }
 .pet-collection { display:grid; gap:12px; }
 .pet-collection > .card + .card { margin-top:0; }
-.pet-item { display:grid; grid-template-columns:60px minmax(0,1fr); align-items:center; gap:12px 16px; padding:20px; }
-.pet-portrait { width:60px; height:60px; display:grid; place-items:center; overflow:hidden; border-radius:22px; color:var(--secondary); background:var(--input-surface); }
+.pet-item { display:grid; grid-template-columns:64px minmax(0,1fr) 44px; align-items:center; gap:14px; padding:16px 16px 16px 20px; }
+.pet-portrait { width:64px; height:64px; display:grid; place-items:center; overflow:hidden; border-radius:22px; color:var(--secondary); background:var(--input-surface); }
 .pet-portrait img { width:100%; height:100%; object-fit:cover; }
 .pet-portrait > span { font-size:28px; line-height:34px; font-weight:500; }
 .pet-identity { min-width:0; }
-.pet-identity h3 { font-size:20px; line-height:26px; font-weight:600; overflow-wrap:anywhere; margin:0; }
-.pet-identity p { font-size:12px; line-height:18px; color:var(--secondary); margin:4px 0 8px; }
-.pet-badges { display:flex; gap:5px; flex-wrap:wrap; }
-.pet-controls { grid-column:1/-1; display:flex; justify-content:flex-end; align-items:center; gap:12px; }
-.pet-controls button { font-size:13px; line-height:18px; font-weight:400; min-height:44px; padding:10px 12px; color:var(--text); background:var(--input-surface); border-radius:22px; }
+.pet-identity h3 { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:20px; line-height:26px; font-weight:600; overflow-wrap:anywhere; margin:0; }
+.pet-identity h3 small { font-size:11px; line-height:16px; font-weight:400; color:var(--secondary); }
+.pet-identity p { font-size:12px; line-height:18px; color:var(--secondary); margin:4px 0 0; }
+.pet-current,.pet-switch { display:flex; align-items:center; font-size:12px; line-height:18px; min-height:44px; padding:0; color:var(--secondary); }
+.pet-switch { color:var(--text); text-decoration:underline; text-underline-offset:4px; background:none; border:0; border-radius:8px; }
+.pet-edit { width:44px; height:44px; padding:0; display:grid; place-items:center; background:none; border:0; color:var(--secondary); }
+.pet-edit .icon { width:20px; height:20px; }
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -948,21 +950,20 @@ h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 17px 0;
+  flex-wrap: nowrap;
+  gap: 16px;
+  min-height:72px;
+  padding: 14px 0;
   border-bottom: 0.5px solid var(--line);
 }
-.setting-row:first-child {
-  padding-top: 0;
-}
+.settings-card { padding:4px 20px; }
+.setting-row h3 { margin:0; font-size:17px; line-height:24px; font-weight:600; }
 .setting-row:last-child {
   border-bottom: 0;
-  padding-bottom: 0;
 }
 .setting-row > div:not(.actions) {
   flex: 1;
-  min-width: 170px;
+  min-width: 0;
 }
 .setting-row p {
   font-size: 12px;
@@ -1079,9 +1080,12 @@ dialog::backdrop {
 .sheet-head::before { content:""; position:absolute; width:32px; height:4px; border-radius:2px; background:color-mix(in srgb,var(--secondary) 28%,transparent); top:8px; left:calc(50% - 16px); }
 .sheet-head h2 { grid-column:2; grid-row:1; font-size:17px; line-height:24px; font-weight:600; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sheet-head button { grid-row:1; min-width:44px; height:44px; padding:0; font-size:15px; display:grid; place-items:center; color:var(--text); }
-.sheet-head button:first-child { grid-column:1; }
-.sheet-head button:last-child { grid-column:3; }
-.sheet-head .sheet-close { border-radius:50%; background:var(--surface-glass); }
+.sheet-head .sheet-back { grid-column:1; }
+.sheet-head .sheet-close { grid-column:3; }
+.sheet-head :is(.sheet-close,.sheet-back) { border-radius:8px; border:0; background:transparent; box-shadow:none; }
+.sheet-head :is(.sheet-close,.sheet-back):focus-visible { outline:1px solid var(--secondary); outline-offset:0; }
+.sheet-head .sheet-back[hidden] { display:none; }
+.sheet-head h2:focus { outline:none; }
 .sheet-close .icon { width:20px; height:20px; }
 .sheet-body { padding:12px 20px 24px; }
 .sheet-actions { position:sticky; bottom:0; padding:12px 20px max(20px,env(safe-area-inset-bottom)); background:color-mix(in srgb,var(--sheet-surface) 88%,transparent); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); display:flex; gap:12px; }
@@ -1097,6 +1101,10 @@ input, select, textarea { border:0.5px solid var(--line); border-radius:12px; ba
 .field input:not([type="checkbox"]):not([type="file"]),.field select,.field textarea {
  width:100%; border:0; border-radius:15px; background-color:var(--input-surface); padding:14px; min-height:50px; font-size:16px; line-height:22px; text-align:left;
 }
+#sheet .date-field { align-items:flex-start; }
+#sheet .date-field input[type="datetime-local"] { width:236px; max-width:100%; }
+#sheet .date-field input[type="date"] { width:176px; max-width:100%; }
+.time-section { padding:16px; }
 .field input::placeholder,.field textarea::placeholder { color:var(--secondary); opacity:.75; }
 .field select { padding-right:34px; }
 .field input[type="checkbox"],.check-field input { min-height:22px; width:22px; height:22px; vertical-align:middle; accent-color:var(--blue); }
@@ -1116,12 +1124,20 @@ textarea { min-height:104px; resize:vertical; }
 .attachment-field small { display:block; font-size:11px; line-height:18px; color:var(--secondary); margin-top:4px; }
 .attachment-icon { width:36px; height:36px; display:grid; place-items:center; flex:none; }
 .attachment-field input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-.attachment-field:focus-within { outline:2px solid var(--blue); outline-offset:2px; }
+.attachment-field:focus-within { outline:1.5px solid var(--secondary); outline-offset:2px; }
 .delete-action { width:100%; margin-top:12px; }
 .record-picker-group { margin-bottom:24px; }
 .record-picker-group:last-child { margin-bottom:0; }
 .record-picker-group .quick-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .record-picker-group .quick { flex-direction:row; justify-content:flex-start; padding:14px; border:0; background:var(--surface-glass); border-radius:20px; gap:10px; min-height:64px; font-size:14px; box-shadow:none; }
+.growth-entry { display:flex; align-items:center; gap:16px; width:100%; min-height:100px; padding:20px; background:var(--surface-glass); color:var(--text); border:0; border-radius:24px; text-align:left; }
+.record-picker-group .growth-entry { grid-column:1/-1; }
+.growth-entry-art { display:grid; place-items:center; width:52px; height:56px; flex:none; border-radius:14px; background:var(--input-surface); box-shadow:-5px 4px 0 color-mix(in srgb,var(--secondary) 10%,transparent); }
+.growth-entry-art .icon { width:26px; height:26px; }
+.growth-entry-copy { display:grid; gap:5px; flex:1; min-width:0; }
+.growth-entry-copy strong { font-size:17px; line-height:24px; font-weight:600; }
+.growth-entry-copy small { font-size:12px; line-height:18px; color:var(--secondary); }
+.growth-entry-arrow { width:18px; height:18px; flex:none; color:var(--secondary); }
 .record-picker-group:last-child .quick { grid-column:1/-1; }
 .record-picker-group .symbol { width:32px; height:32px; display:grid; place-items:center; }
 .record-picker-group .symbol .icon { width:24px; height:24px; }
@@ -2170,7 +2186,7 @@ button.auth-secondary {
 .pet-photo-copy small { display:block; font-size:12px; line-height:18px; color:var(--secondary); margin-top:4px; }
 .pet-photo-add { width:24px; height:24px; display:grid; place-items:center; font-size:24px; line-height:1; color:var(--secondary); }
 .pet-photo input { position:absolute; width:1px; height:1px; min-height:0; padding:0; opacity:0; }
-.pet-photo:focus-within { outline:2px solid var(--blue); outline-offset:3px; }
+.pet-photo:focus-within { outline:1.5px solid var(--secondary); outline-offset:3px; }
 .pet-remove-photo { display:flex; align-items:center; gap:8px; font-size:14px; margin: -12px 0 24px; }
 .pet-remove-photo input { min-height:20px; width:20px; height:20px; }
 .pet-form-section { margin-bottom:var(--space-section); }
@@ -2192,7 +2208,7 @@ button.auth-secondary {
 }
 .pet-fields .field textarea { height:36px; resize:none; overflow:hidden; }
 .pet-fields .field select { background-position:right 0 center; padding-right:20px !important; }
-.pet-fields .field:focus-within { outline:1.5px solid color-mix(in srgb,var(--blue) 60%,transparent); outline-offset:2px; }
+.pet-fields .field:focus-within { outline:1.5px solid var(--secondary); outline-offset:2px; }
 .pet-fields .field :is(input,select,textarea):focus-visible { outline:none; }
 .pet-more { margin-bottom:20px; }
 .pet-more summary span { font-weight:400; font-size:12px; color:var(--secondary); margin-left:8px; }
@@ -2548,9 +2564,11 @@ function openSheet(sheet2, html) {
   sheetRun++;
   sheet2.getAnimations().forEach((a) => a.cancel());
   sheet2.classList.remove("closing");
-  sheet2.innerHTML = html;
+  if (typeof html === "string") sheet2.innerHTML = html;
+  else sheet2.replaceChildren(...html);
   if (!wasOpen) sheet2.showModal();
   sheet2.scrollTop = 0;
+  sheet2.querySelector("#sheet-title")?.focus({ preventScroll: true });
   if (!wasOpen)
     void animate(
       sheet2,
@@ -2660,6 +2678,9 @@ function tabIcon(id) {
     profile: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>'
   };
   return `<svg class="icon tab-icon" viewBox="0 0 24 24" aria-hidden="true">${shapes[id]}</svg>`;
+}
+function growthEntry(label = "记录成长", extraClass = "") {
+  return `<button data-action="add-record" data-type="growth" class="growth-entry ${extraClass}"><span class="growth-entry-art" aria-hidden="true">${recordIcon("media")}</span><span class="growth-entry-copy"><strong>${label}</strong><small>照片 · 文字</small></span><svg class="icon growth-entry-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`;
 }
 
 // scripts/schema.js
@@ -3417,8 +3438,8 @@ function homeView({ s: s2, ui: ui2, p, rows, reminders }, { recordRows: recordRo
  <div class="home-quick-dock" aria-label="快捷记录">${[
     ["weight", "记体重"],
     ["diet", "喂食"],
-    ["water", "饮水"],
-    ["exercise", "运动"]
+    ["care", "护理"],
+    ["deworming", "驱虫"]
   ].map(
     ([type, label]) => action(
       "add-record",
@@ -3434,7 +3455,7 @@ function homeView({ s: s2, ui: ui2, p, rows, reminders }, { recordRows: recordRo
  <section class="home-health card"><div class="health-overview"><div><span class="health-label">${w.rows.length ? "最近测量体重" : "档案体重"}</span><p class="health-weight">${num(w.value)}<small>kg</small></p>${w.delta === null ? "" : `<span class="health-change">较上次 ${w.delta > 0 ? "+" : ""}${num(w.delta)} kg</span>`}</div><a href="#health" class="health-curve" aria-label="查看完整体重趋势">${sparkline(w.rows)}<span>体重趋势 ${arrow}</span></a></div></section>
 
  ${section("成长瞬间", '<a href="#explore">查看成长</a>')}
- ${latest ? `<button class="home-memory ${memoryImage ? "with-photo" : ""}" data-action="record-detail" data-id="${latest.id}">${memoryImage ? `<img src="${esc(memoryImage.content)}" alt="${esc(recordTitle2(latest))}" loading="lazy">` : '<span class="memory-mark" aria-hidden="true">“</span>'}<span class="memory-copy"><span class="home-kicker">${esc(dateLabel2(latest.occurredAt))}</span><strong>${esc(recordTitle2(latest))}</strong>${latest.description || latest.notes ? `<span>${esc((latest.description || latest.notes).slice(0, 100))}</span>` : ""}<span class="memory-link">重温这一刻 ${arrow}</span></span></button>` : `<button class="home-memory" data-action="add-record" data-type="growth"><span class="memory-mark" aria-hidden="true">“</span><span class="memory-copy"><strong>暂无成长记录</strong><span class="memory-link">记录成长 ${arrow}</span></span></button>`}
+ ${latest ? `<button class="home-memory ${memoryImage ? "with-photo" : ""}" data-action="record-detail" data-id="${latest.id}">${memoryImage ? `<img src="${esc(memoryImage.content)}" alt="${esc(recordTitle2(latest))}" loading="lazy">` : '<span class="memory-mark" aria-hidden="true">“</span>'}<span class="memory-copy"><span class="home-kicker">${esc(dateLabel2(latest.occurredAt))}</span><strong>${esc(recordTitle2(latest))}</strong>${latest.description || latest.notes ? `<span>${esc((latest.description || latest.notes).slice(0, 100))}</span>` : ""}<span class="memory-link">重温这一刻 ${arrow}</span></span></button>` : growthEntry("记录第一个瞬间", "home-growth-entry")}
  </div></div>`;
 }
 
@@ -3489,18 +3510,17 @@ function field(f2, value, records = []) {
     const numeric = ["number", "positive", "integer"].includes(f2.type);
     control = `<input id="${id}" name="${f2.key}" type="${numeric ? "number" : f2.type}" value="${esc(f2.type === "datetime-local" && v ? localDateTime(v) : v)}" placeholder="${esc(placeholder)}" ${required} ${numeric ? `min="${f2.type === "positive" ? ".001" : "0"}" step="${f2.type === "integer" ? "1" : "any"}" inputmode="decimal"` : 'maxlength="20000"'}>`;
   }
-  return `<label class="field" for="${id}"><span class="field-label">${esc(label)}${required ? '<span class="required-mark" aria-label="必填"> *</span>' : ""}</span>${control}</label>`;
+  return `<label class="field ${["date", "datetime-local"].includes(f2.type) ? "date-field" : ""}" for="${id}"><span class="field-label">${esc(label)}${required ? '<span class="required-mark" aria-label="必填"> *</span>' : ""}</span>${control}</label>`;
 }
 var closeIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
-var shell = (title, body, footer = "") => `<div class="sheet-head"><h2 id="sheet-title">${esc(title)}</h2><button class="sheet-close quiet" data-action="close" aria-label="关闭">${closeIcon}</button></div><div class="sheet-body">${body}</div>${footer ? `<div class="sheet-actions">${footer}</div>` : ""}`;
-var formShell = (title, kind, id, body, extra = "") => `<form data-kind="${kind}" data-id="${id || ""}" ${extra}><div class="sheet-head"><button type="button" class="quiet small" data-action="close">取消</button><h2 id="sheet-title">${esc(title)}</h2><span></span></div><div class="sheet-body"><p class="error-text" id="form-error" role="alert"></p>${body}</div><div class="sheet-actions"><button type="submit" class="primary">保存</button></div></form>`;
+var sheetHeader = (title) => `<div class="sheet-head"><button type="button" class="sheet-back quiet" data-action="sheet-back" aria-label="返回" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="sheet-title" tabindex="-1">${esc(title)}</h2><button type="button" class="sheet-close quiet" data-action="close" aria-label="关闭">${closeIcon}</button></div>`;
+var shell = (title, body, footer = "") => `${sheetHeader(title)}<div class="sheet-body">${body}</div>${footer ? `<div class="sheet-actions">${footer}</div>` : ""}`;
+var formShell = (title, kind, id, body, extra = "") => `<form data-kind="${kind}" data-id="${id || ""}" ${extra}>${sheetHeader(title)}<div class="sheet-body"><p class="error-text" id="form-error" role="alert"></p>${body}</div><div class="sheet-actions"><button type="submit" class="primary">保存</button></div></form>`;
 var formSection = (title, content) => `<section class="form-section"><h3>${title}</h3><div class="form-grid">${content}</div></section>`;
 var moreFields = (content) => content ? `<details class="form-more"><summary>更多信息<span>选填</span></summary><div class="form-grid">${content}</div></details>` : "";
 function petForm(p = {}, avatar) {
   const suggestions = {
-    breed: ["中华田园猫", "英国短毛猫", "布偶猫", "中华田园犬", "金毛寻回犬", "柯基", "比熊"],
-    coatColor: ["白色", "黑色", "灰色", "棕色", "橘色", "三花", "黑白"],
-    source: ["领养", "朋友赠送", "救助", "购买"]
+    breed: ["中华田园猫", "英国短毛猫", "布偶猫", "中华田园犬", "金毛寻回犬", "柯基", "比熊"]
   };
   const renderField = (f2) => {
     let html = field(f2, p[f2.key]);
@@ -3517,13 +3537,12 @@ function petForm(p = {}, avatar) {
     ${p.avatarMediaId ? '<label class="pet-remove-photo"><input type="checkbox" name="removeAvatar">移除现有头像</label>' : ""}
     ${group("基本信息", ["name", "species", "breed", "sex", "birthday", "initialWeightKg"])}
     <details class="pet-more"><summary>健康资料<span>选填</span></summary>${group("健康档案", ["neutered", "allergies", "medicalHistory", "precautions"])}</details>
-    <details class="pet-more"><summary>更多信息</summary>${group("其他资料", ["adoptionDate", "coatColor", "source", "microchipId", "hospital", "doctor", "insurance", "notes"])}</details>
     ${p.id ? `<button class="danger pet-delete" type="button" data-action="delete-pet" data-id="${p.id}">删除宠物档案</button>` : ""}
     </div><footer class="pet-page-footer"><button type="submit" class="primary">${p.id ? "保存修改" : "完成，开始记录"}</button></footer>
     </form>`;
 }
 var recordGroups = [
-  { title: "日常", keys: ["diet", "water", "exercise", "care"] },
+  { title: "日常", keys: ["diet", "care"] },
   { title: "健康", keys: ["weight", "deworming", "checkup", "healthEvent", "medication"] },
   { title: "成长", keys: ["growth"] }
 ];
@@ -3547,7 +3566,7 @@ function recordForm(type, r = {}, s2, petId) {
     (r.id ? "编辑" : "记录") + (recordNames[type] || types[type].label),
     "record",
     r.id,
-    formSection(type === "growth" ? "这一刻" : "记录内容", primary.map(render2).join("")) + formSection("时间", render2(fields.find((f2) => f2.key === "occurredAt"))) + formSection("照片与附件", attachment) + moreFields(extra.map(render2).join("")) + (types[type].fields.some((f2) => f2.key === "nextDate") ? '<p class="form-footnote">设置下次日期后，会生成页面内模拟提醒。</p>' : "") + (r.id ? `<button type="button" class="danger delete-action" data-action="delete-record" data-id="${r.id}">删除记录</button>` : ""),
+    formSection(type === "growth" ? "这一刻" : "记录内容", primary.map(render2).join("")) + `<section class="form-section time-section">${render2(fields.find((f2) => f2.key === "occurredAt"))}</section>` + formSection("照片与附件", attachment) + moreFields(extra.map(render2).join("")) + (types[type].fields.some((f2) => f2.key === "nextDate") ? '<p class="form-footnote">设置下次日期后，会生成页面内模拟提醒。</p>' : "") + (r.id ? `<button type="button" class="danger delete-action" data-action="delete-record" data-id="${r.id}">删除记录</button>` : ""),
     `data-type="${type}"`
   );
 }
@@ -3559,7 +3578,7 @@ function reminderForm(r = {}) {
     r.id ? "编辑提醒" : "新建提醒",
     "reminder",
     r.id,
-    formSection("提醒事项", f2("title", "提醒名称 *") + f2("targetDate", "日期 *", "date") + f2("times", "提醒时间 *") + repeat) + moreFields(f2("reminderType", "类型", "select", reminderTypes) + f2("advance", "提前提醒") + f2("timeZone", "时区 *") + f2("interval", "间隔", "integer") + `<label class="field"><span class="field-label">间隔单位</span><select name="intervalUnit">${[["day", "天"], ["week", "周"], ["month", "月"], ["year", "年"]].map(([k, v]) => `<option value="${k}" ${r.intervalUnit === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>` + f2("endDate", "截止日期", "date") + `<label class="check-field"><input type="checkbox" name="calculateFromCompletion" ${r.calculateFromCompletion ? "checked" : ""}>从完成当天计算下次日期</label>` + f2("notes", "备注", "textarea")) + '<p class="form-footnote">仅页面内模拟，不发送系统通知。</p>' + (r.id ? `<button type="button" class="danger delete-action" data-action="delete-reminder" data-id="${r.id}">删除提醒</button>` : "")
+    formSection("提醒事项", f2("title", "提醒名称 *") + f2("targetDate", "日期 *", "date") + f2("times", "提醒时间 *") + repeat) + moreFields(f2("reminderType", "类型", "select", reminderTypes.filter((type) => !["饮水", "运动"].includes(type) || r.reminderType === type)) + f2("advance", "提前提醒") + f2("timeZone", "时区 *") + f2("interval", "间隔", "integer") + `<label class="field"><span class="field-label">间隔单位</span><select name="intervalUnit">${[["day", "天"], ["week", "周"], ["month", "月"], ["year", "年"]].map(([k, v]) => `<option value="${k}" ${r.intervalUnit === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>` + f2("endDate", "截止日期", "date") + `<label class="check-field"><input type="checkbox" name="calculateFromCompletion" ${r.calculateFromCompletion ? "checked" : ""}>从完成当天计算下次日期</label>` + f2("notes", "备注", "textarea")) + '<p class="form-footnote">仅页面内模拟，不发送系统通知。</p>' + (r.id ? `<button type="button" class="danger delete-action" data-action="delete-reminder" data-id="${r.id}">删除提醒</button>` : "")
   );
 }
 
@@ -3626,7 +3645,7 @@ function petCollection(s2, activeId) {
   return `<div class="pet-collection">${ordered.map((pet, i) => {
     const photo = s2.mediaAssets.find((a) => a.id === pet.avatarMediaId);
     const portrait = photo ? `<img src="${esc(photo.content)}" alt="${esc(pet.name)}">` : `<span aria-hidden="true">${esc(Array.from(pet.name)[0] || "P")}</span>`;
-    return `<section class="pet-item card ${i === 0 ? "pet-passport" : "pet-line"}"><div class="pet-portrait">${portrait}</div><div class="pet-identity"><h3>${esc(pet.name)}</h3><p>${esc(pet.species)} · ${age(pet.birthday)}</p><div class="pet-badges">${pet.isDemo ? '<span class="pill">模拟</span>' : ""}${activeId === pet.id ? '<span class="pill">当前宠物</span>' : ""}</div></div><div class="pet-controls">${button("edit-pet", "编辑", "small quiet", `data-id="${pet.id}"`)}${activeId !== pet.id ? button("switch-pet", "切换使用", "small quiet", `data-id="${pet.id}"`) : ""}</div></section>`;
+    return `<section class="pet-item card ${i === 0 ? "pet-passport" : "pet-line"}"><div class="pet-portrait">${portrait}</div><div class="pet-identity"><h3>${esc(pet.name)}${pet.isDemo ? "<small>模拟</small>" : ""}</h3><p>${esc(pet.species)} · ${age(pet.birthday)}</p>${activeId === pet.id ? '<span class="pet-current">当前宠物</span>' : button("switch-pet", "切换使用", "pet-switch", `data-id="${pet.id}"`)}</div><button class="pet-edit" data-action="edit-pet" data-id="${pet.id}" aria-label="编辑 ${esc(pet.name)} 的档案"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></section>`;
   }).join("")}</div>`;
 }
 function reminderRows(rows, now = /* @__PURE__ */ new Date()) {
@@ -3689,7 +3708,7 @@ function render(ctx) {
       (a) => `<button class="media-tile" data-action="media-detail" data-id="${a.id}">${a.mimeType.startsWith("image/") ? `<img loading="lazy" src="${esc(a.content)}" alt="${esc(a.name)}">` : `<video preload="metadata" src="${esc(a.content)}"></video>`}<span>${esc(a.name)}</span></button>`
     ).join("")}</div>${moreButton(assets.length, ui2.limit)}` : empty("暂无照片", "")}</section></div>`;
   }
-  return head + `<div class="grid equal"><div><div class="section-heading"><h2>我的宠物</h2></div>${petCollection(s2, ui2.petId)}<div class="section-heading"><h2>提醒与通知</h2></div><section class="card"><div class="setting-row"><div><h3>提醒设置</h3></div>${button("reminders", "管理", "quiet")}</div></section></div><div><div class="section-heading"><h2>数据与隐私</h2></div><section class="card"><div class="setting-row"><div><h3>JSON 备份</h3><p>${s2.settings.lastExportAt ? "上次导出：" + esc(dateLabel(s2.settings.lastExportAt)) : "尚未导出"} · 含照片与附件</p></div>${button("export", "导出", "quiet")}</div><div class="setting-row"><div><h3>从备份恢复</h3><p>将替换本地数据</p></div>${button("import", "导入", "quiet")}</div><div class="setting-row"><div><h3>隐私设置</h3></div>${button("privacy", "说明", "quiet")}</div></section><div class="section-heading"><h2>应用设置</h2></div><section class="card"><div class="setting-row"><div><h3>外观</h3></div><select id="theme" aria-label="外观">${[
+  return head + `<div class="grid equal"><div><div class="section-heading"><h2>我的宠物</h2></div>${petCollection(s2, ui2.petId)}<div class="section-heading"><h2>提醒与通知</h2></div><section class="card settings-card"><div class="setting-row"><div><h3>提醒设置</h3></div>${button("reminders", "管理", "quiet")}</div></section></div><div><div class="section-heading"><h2>数据与隐私</h2></div><section class="card settings-card"><div class="setting-row"><div><h3>JSON 备份</h3><p>${s2.settings.lastExportAt ? "上次导出：" + esc(dateLabel(s2.settings.lastExportAt)) : "尚未导出"} · 含照片与附件</p></div>${button("export", "导出", "quiet")}</div><div class="setting-row"><div><h3>从备份恢复</h3><p>将替换本地数据</p></div>${button("import", "导入", "quiet")}</div><div class="setting-row"><div><h3>隐私设置</h3></div>${button("privacy", "说明", "quiet")}</div></section><div class="section-heading"><h2>应用设置</h2></div><section class="card settings-card"><div class="setting-row"><div><h3>外观</h3></div><select id="theme" aria-label="外观">${[
     ["system", "跟随系统"],
     ["light", "浅色"],
     ["dark", "深色"]
@@ -3781,7 +3800,6 @@ function addDemo(s2) {
   );
   record(b, "weight", 2, { weightKg: 10.8 });
   for (let i = 0; i < 7; i++) {
-    record(a, "water", i, { amountMl: 180 + i * 8 });
     record(a, "diet", i, {
       amountG: 65 + i,
       foodName: "模拟主粮",
@@ -3799,12 +3817,11 @@ function addDemo(s2) {
     title: "学会了握手",
     description: "第一次主动伸出小爪子。"
   });
-  record(a, "exercise", 0, { exerciseType: "玩耍", durationMin: 25 });
   for (const [title, days, reminderType] of [
     ["梳毛时间", 0, "梳毛"],
     ["下一次驱虫", 4, "驱虫"],
     ["年度体检", 14, "体检"],
-    ["更换饮水", -1, "饮水"]
+    ["修剪指甲", -1, "剪指甲"]
   ])
     s2.reminders.push({
       id: uid(),
@@ -3860,10 +3877,32 @@ var notify = (text) => {
     if (version === toastVersion) t.classList.remove("visible");
   }, 4e3);
 };
-function show(html) {
+var sheetHistory = [];
+var sheetRefresh = null;
+function show(html, { replace = false, refresh = null } = {}) {
+  if (sheet.open && !sheet.classList.contains("closing") && !replace) {
+    sheetHistory.push({ nodes: [...sheet.childNodes], scroll: sheet.scrollTop, refresh: sheetRefresh });
+  } else if (!sheet.open || sheet.classList.contains("closing")) sheetHistory.length = 0;
+  sheetRefresh = refresh;
   openSheet(sheet, html);
+  sheet.querySelector(".sheet-back")?.toggleAttribute("hidden", !sheetHistory.length);
+}
+function backSheet() {
+  const previous = sheetHistory.pop();
+  if (!previous) return;
+  pendingDeletion = null;
+  pendingImport = null;
+  sheetRefresh = previous.refresh;
+  if (previous.refresh) previous.refresh();
+  else {
+    openSheet(sheet, previous.nodes);
+    sheet.querySelector(".sheet-back")?.toggleAttribute("hidden", !sheetHistory.length);
+  }
+  sheet.scrollTop = previous.scroll;
 }
 function close() {
+  sheetHistory.length = 0;
+  sheetRefresh = null;
   void closeSheet(sheet);
   pendingImport = null;
   pendingDeletion = null;
@@ -3877,6 +3916,8 @@ function needPet() {
   return true;
 }
 function openPetPage(p = {}) {
+  sheetHistory.length = 0;
+  sheetRefresh = null;
   ui.petEditor = { pet: p, returnPage: ui.page, returnScroll: $(".workspace").scrollTop };
   if (sheet.open) {
     sheet.getAnimations().forEach((a) => a.cancel());
@@ -3945,12 +3986,13 @@ async function update(fn, afterSave) {
 }
 function confirmBox(title, body, kind) {
   show(
-    `<form data-kind="${kind}"><div class="sheet-head"><h2 id="sheet-title">${esc(title)}</h2></div><div class="sheet-body"><p id="form-error" class="error-text" role="alert"></p><p>${esc(body)}</p></div><div class="sheet-actions"><button type="button" class="quiet" data-action="close">取消</button><button type="submit" class="${kind === "confirm-delete" ? "danger" : "primary"}">确认${kind === "confirm-delete" ? "删除" : "继续"}</button></div></form>`
+    `<form data-kind="${kind}">${sheetHeader(title)}<div class="sheet-body"><p id="form-error" class="error-text" role="alert"></p><p>${esc(body)}</p></div><div class="sheet-actions"><button type="submit" class="${kind === "confirm-delete" ? "danger" : "primary"}">确认${kind === "confirm-delete" ? "删除" : "继续"}</button></div></form>`
   );
 }
 function readFields(form, fields) {
   const out = {};
   for (const f2 of fields) {
+    if (!form.elements.namedItem(f2.key)) continue;
     const raw = (form.elements.namedItem(f2.key)?.value || "").trim();
     if (["number", "positive", "integer"].includes(f2.type))
       out[f2.key] = raw === "" ? null : Number(raw);
@@ -4014,17 +4056,18 @@ function openRecord(id) {
     `<button data-action="edit-record" data-id="${id}" class="primary">编辑记录</button>`
   ));
 }
-function openReminders() {
+function openReminders(replace = false) {
   if (!needPet()) return;
   show(
     shell(
       "提醒管理",
       `<p class="notice">模拟提醒，不发送系统通知。</p>${reminderRows(s.reminders.filter((x) => x.petId === ui.petId).sort((a, b) => a.targetDate.localeCompare(b.targetDate)))}`,
       `<button data-action="add-reminder" class="primary">添加提醒</button>`
-    )
+    ),
+    { replace, refresh: () => openReminders(true) }
   );
 }
-function openReminder(id) {
+function openReminder(id, replace = false) {
   const r = s.reminders.find((x) => x.id === id);
   if (!r) return;
   const hist = s.reminderHistory.filter((x) => x.reminderId === id).sort((a, b) => b.actedAt.localeCompare(a.actedAt));
@@ -4034,7 +4077,7 @@ function openReminder(id) {
     "提醒详情",
     `<h3 class="detail-title">${esc(r.title)}</h3><p class="detail-date">${statusNames[reminderStatus(r)]} · 页面内模拟</p>` + detailGroup("安排", [["日期", r.targetDate], ["时间", r.localTimes.join("、")], ["重复", repeatNames[r.repeatRule]]]) + (r.status === "pending" ? `<div class="reminder-commands"><button data-action="postpone-reminder" data-id="${id}">调整日期</button><button data-action="skip-reminder" data-id="${id}">跳过本次</button><button class="danger" data-action="cancel-reminder" data-id="${id}">取消提醒</button></div>` : "") + `<details class="form-more"><summary>更多信息</summary>${detailGroup("提醒规则", extra)}</details>` + (hist.length ? `<details class="form-more"><summary>操作历史<span>${hist.length} 次</span></summary>${hist.map((h) => `<div class="list-row"><div><div class="row-title">${actionNames[h.action]}</div><div class="row-meta">${dateLabel(h.actedAt)}${h.nextDate ? " · 下次 " + esc(h.nextDate) : ""}</div></div></div>`).join("")}</details>` : ""),
     `<button data-action="edit-reminder" data-id="${id}" class="quiet">编辑</button>${r.status === "pending" ? `<button class="primary" data-action="complete-reminder" data-id="${id}">完成提醒</button>` : ""}`
-  ));
+  ), { replace, refresh: () => openReminder(id, true) });
 }
 function linkedReminder(next, r, kind, targetDate, localTimes, repeatRule = "none", endDate = "") {
   const existing = next.reminders.find(
@@ -4305,6 +4348,10 @@ async function handle(action3, el) {
     f2.elements.password.value = "PawdayDemo2026";
     return;
   }
+  if (action3 === "sheet-back") {
+    backSheet();
+    return;
+  }
   if (action3 === "close") {
     close();
     return;
@@ -4336,7 +4383,7 @@ async function handle(action3, el) {
     show(
       shell(
         "记录这一刻",
-        `${recordGroups.map((group) => `<section class="record-picker-group"><h3>${group.title}</h3><div class="quick-grid">${group.keys.map((k) => `<button data-action="add-record" data-type="${k}" class="quick"><span class="symbol">${recordIcon(k)}</span><span>${recordNames[k] || types[k].label}</span></button>`).join("")}</div></section>`).join("")}`
+        `${recordGroups.map((group) => `<section class="record-picker-group"><h3>${group.title}</h3><div class="quick-grid">${group.keys.map((k) => k === "growth" ? growthEntry() : `<button data-action="add-record" data-type="${k}" class="quick"><span class="symbol">${recordIcon(k)}</span><span>${recordNames[k] || types[k].label}</span></button>`).join("")}</div></section>`).join("")}`
       )
     );
     return;
@@ -4390,7 +4437,7 @@ async function handle(action3, el) {
       ),
       action3 === "complete-reminder" ? () => completeTask(el.closest(".home-task")) : void 0
     );
-    if (sheet.open) openReminder(id);
+    if (sheet.open) openReminder(id, true);
     notify(
       action3 === "complete-reminder" ? "已完成，下一次安排已按规则更新" : "提醒已更新"
     );
@@ -4403,7 +4450,7 @@ async function handle(action3, el) {
         "调整日期",
         "reschedule",
         id,
-        `<label class="field">新的目标日期<input type="date" name="newDate" value="${r.targetDate}" required></label>`
+        `<label class="field date-field"><span class="field-label">新的目标日期</span><input type="date" name="newDate" value="${r.targetDate}" required></label>`
       )
     );
     return;
